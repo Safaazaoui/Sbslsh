@@ -282,3 +282,51 @@
   text-align: center;
   color: #666;
 }
+
+.aiText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.screen .aiNote {
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.askForm {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.askForm input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.askForm button,
+.draftButton {
+  padding: 10px 14px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.askForm button:disabled,
+.draftButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.draftButton {
+  width: 100%;
+  margin: 8px 0;
+}

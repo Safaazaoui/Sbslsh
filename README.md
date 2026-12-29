@@ -32,7 +32,7 @@ Scans transaction history for charges repeating on a 30-day or 365-day cadence. 
 Connects to Gmail (read-only OAuth) to find the most recent activity email from each subscription service. Last email date = proxy for last use. No passwords, no scraping.
 
 ### 3. AI-Powered Verdict
-Claude AI receives the usage data and generates a plain-language recommendation for each subscription: **CANCEL**, **REVIEW**, or **KEEP** — with specific reasoning using the user's real numbers.
+An OpenAI model receives the usage data and generates a plain-language recommendation for each subscription: **CANCEL**, **REVIEW**, or **KEEP** — with specific reasoning using the user's real numbers.
 
 ### 4. One-Tap Cancellation
 The user reviews the AI recommendation and taps Approve. The agent sends a cancellation email via Gmail API or navigates a cancellation flow automatically. No AI is involved in the actual cancellation step.
@@ -104,12 +104,24 @@ A Playwright/Puppeteer script navigates to the service's cancellation page and c
 
 ---
 
+## Run the app locally
+
+1. `npm install`
+2. Copy `.env.example` to `.env` and add your OpenAI API key.
+3. `npm run dev`, then open a subscription to see the AI recommendation, ask follow-up questions, or draft a cancellation email.
+
+The local server adds the key to each request, so it is never sent to the browser. Without a key, the app shows sample text.
+
+> The hackathon prototype was first written for the Claude API and later moved to the OpenAI API.
+
+---
+
 ## Setup (Backboard.io)
 
 Build in this exact order:
 
 ### Step 1 — API Keys
-In the Backboard sidebar, go to **API Keys → Add Key** and paste your Anthropic API key from [console.anthropic.com](https://console.anthropic.com). Use model `claude-haiku-4-5` for lowest cost.
+In the Backboard sidebar, go to **API Keys → Add Key** and paste your OpenAI API key from [platform.openai.com](https://platform.openai.com). The app uses `gpt-5.4-mini`.
 
 ### Step 2 — Documents
 Upload two files to your assistant:
